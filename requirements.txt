@@ -1,0 +1,7 @@
+anthropic
+fastapi
+uvicorn[standard]
+python-dotenv
+truststore
+requests
+feedparser
