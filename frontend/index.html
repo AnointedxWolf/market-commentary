@@ -299,9 +299,9 @@
     <!-- Movers chips -->
     <div id="movers-wrap">
       <div class="section-label" style="margin-bottom:.5rem">Market Movers (24h)</div>
-      <div class="movers-label">Top Gainers</div>
+      <div class="movers-label">Top Performers</div>
       <div class="movers-row" id="gainers-row"></div>
-      <div class="movers-label" style="margin-top:.65rem">Top Losers</div>
+      <div class="movers-label" style="margin-top:.65rem">Biggest Drops</div>
       <div class="movers-row" id="losers-row"></div>
     </div>
 
@@ -385,8 +385,8 @@ function renderMovers(gainers, losers) {
       <span class="pct">${fmtPct(coin.change_pct)}</span>
     </div>`;
   }
-  gainersRow.innerHTML = gainers.map(c => chip(c, "gain")).join("");
-  losersRow.innerHTML  = losers.map(c => chip(c, "loss")).join("");
+  gainersRow.innerHTML = gainers.map(c => chip(c, c.change_pct >= 0 ? "gain" : "loss")).join("");
+  losersRow.innerHTML  = losers.map(c => chip(c, c.change_pct >= 0 ? "gain" : "loss")).join("");
   moversWrap.style.display = "block";
 }
 
